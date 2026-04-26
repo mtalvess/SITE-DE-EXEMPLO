@@ -1,0 +1,153 @@
+import { motion } from "motion/react";
+import { Scissors, Clock, MapPin, Instagram, Facebook, Phone } from "lucide-react";
+import { Button } from "@/components/ui/button";
+
+const fadeIn = {
+  initial: { opacity: 0, scale: 0.95 },
+  whileInView: { opacity: 1, scale: 1 },
+  viewport: { once: true },
+  transition: { duration: 0.5, ease: [0.23, 1, 0.32, 1] }
+};
+
+export default function BarbeariaPrime() {
+  const scrollToServices = () => {
+    document.getElementById("servicos")?.scrollIntoView({ behavior: "smooth" });
+  };
+
+  const abrirWhatsApp = () => {
+    const fone = "5511999999999"; // COLOQUE SEU TELEFONE AQUI
+    const msg = encodeURIComponent("Olá! Gostaria de agendar um horário na Barbearia Prime.");
+    window.open(`https://wa.me/${fone}?text=${msg}`, "_blank");
+  };
+
+  return (
+    <div className="min-h-screen bg-[#050505] text-zinc-100 selection:bg-amber-500 selection:text-black font-sans p-4 md:p-8 overflow-x-hidden">
+      <div className="max-w-6xl mx-auto flex flex-col gap-4">
+        
+        {/* HEADER */}
+        <header className="flex justify-between items-center mb-2 px-2">
+          <div className="text-xl font-black tracking-tighter uppercase italic">
+            Barbearia <span className="text-amber-500">Prime</span>
+          </div>
+          <div className="hidden md:flex gap-6 text-[10px] font-black uppercase tracking-[0.3em] text-zinc-600">
+            <span>Estilo Clássico</span>
+            <span>•</span>
+            <span>Tradição Moderna</span>
+          </div>
+        </header>
+
+        {/* BENTO GRID */}
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-4 auto-rows-min">
+          
+          {/* HERO */}
+          <motion.div 
+            {...fadeIn}
+            className="md:col-span-8 md:row-span-2 rounded-3xl bg-zinc-900 border border-zinc-800/50 overflow-hidden relative group min-h-[350px] md:min-h-[450px] flex flex-col justify-end p-8 md:p-12 shadow-2xl"
+          >
+            <div className="absolute inset-0 z-0">
+               <img 
+                src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&q=80" 
+                alt="Barbeiro" 
+                className="w-full h-full object-cover opacity-30 group-hover:scale-105 transition-transform duration-1000"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#050505] via-transparent to-transparent" />
+            </div>
+            <div className="relative z-10">
+              <span className="text-amber-500 font-bold tracking-[0.3em] uppercase text-[10px] mb-4 block">Excelência Signature</span>
+              <h1 className="text-5xl md:text-7xl font-black leading-none mb-6 tracking-tighter uppercase italic">
+                O CORTE QUE <br/><span className="text-amber-500">REPOSICIONA</span> VOCÊ.
+              </h1>
+              <div className="flex flex-wrap gap-3">
+                <Button onClick={abrirWhatsApp} className="bg-amber-500 hover:bg-amber-600 text-black font-black rounded-full px-8 py-6 text-xs uppercase tracking-widest transition-all hover:scale-105 cursor-pointer">
+                  <Phone className="w-4 h-4 mr-2" /> Agendar Agora
+                </Button>
+                <Button onClick={scrollToServices} className="bg-white hover:bg-zinc-200 text-black font-black rounded-full px-8 py-6 text-xs uppercase tracking-widest transition-all hover:scale-105 cursor-pointer">
+                  Ver Serviços
+                </Button>
+              </div>
+            </div>
+          </motion.div>
+
+          {/* SERVIÇOS */}
+          <motion.div 
+            {...fadeIn}
+            id="servicos"
+            transition={{ delay: 0.1 }}
+            className="md:col-span-4 rounded-3xl bg-zinc-900 border border-zinc-800/50 p-8 shadow-xl flex flex-col"
+          >
+            <div className="flex justify-between items-center mb-8">
+              <h3 className="text-lg font-black uppercase tracking-tight italic">Serviços</h3>
+              <Scissors className="text-amber-500 w-5 h-5" />
+            </div>
+            <div className="space-y-5 flex-grow">
+              {[
+                { n: "Corte Prime", p: "R$ 50" },
+                { n: "Barba Master", p: "R$ 40" },
+                { n: "Premium Combo", p: "R$ 80" }
+              ].map((s, i) => (
+                <div key={i} className="flex justify-between items-end border-b border-zinc-800/50 pb-2 group">
+                  <span className="text-zinc-400 group-hover:text-white transition-colors">{s.n}</span>
+                  <span className="font-black text-white">{s.p}</span>
+                </div>
+              ))}
+            </div>
+          </motion.div>
+
+          {/* STATUS */}
+          <motion.div 
+            {...fadeIn}
+            transition={{ delay: 0.2 }}
+            className="md:col-span-4 rounded-3xl bg-zinc-900 border border-zinc-800/50 p-8 flex flex-col justify-center items-center text-center group"
+          >
+            <div className="relative mb-4">
+              <div className="w-2 h-2 bg-green-500 rounded-full animate-pulse absolute -right-1 -top-1"></div>
+              <Clock className="w-8 h-8 text-zinc-700 group-hover:text-amber-500 transition-colors" />
+            </div>
+            <h4 className="text-xl font-black text-white italic">ABERTO AGORA</h4>
+            <p className="text-zinc-500 text-xs mt-1 font-bold uppercase tracking-widest">Ter-Sáb | 09h - 20h</p>
+          </motion.div>
+
+          {/* LOCALIZAÇÃO */}
+          <motion.div 
+            {...fadeIn}
+            transition={{ delay: 0.3 }}
+            className="md:col-span-4 rounded-3xl bg-amber-500 p-8 flex flex-col justify-between text-black"
+          >
+            <div>
+              <div className="flex justify-between items-start mb-4">
+                <h3 className="text-2xl font-black uppercase tracking-tight italic leading-none">Localização <br/>Prime</h3>
+                <MapPin className="w-6 h-6 opacity-40" />
+              </div>
+              <p className="font-bold text-black/80 text-sm">Rua das Barbearias, 123 • Centro</p>
+            </div>
+            <a href="https://maps.google.com" target="_blank" className="text-black font-black uppercase tracking-widest text-[10px] hover:underline">
+              Ver no Maps →
+            </a>
+          </motion.div>
+
+          {/* REDES SOCIAIS */}
+          <motion.div 
+             {...fadeIn}
+             transition={{ delay: 0.4 }}
+             className="md:col-span-4 rounded-3xl bg-zinc-900/40 border border-zinc-800/50 p-8 flex items-center justify-between group"
+          >
+            <div className="flex flex-col">
+              <span className="text-[10px] text-zinc-600 uppercase font-black mb-1">Nosso Insta</span>
+              <span className="text-lg font-black group-hover:text-amber-500">@primebarber</span>
+            </div>
+            <div className="flex gap-3">
+               <a href="https://instagram.com" target="_blank" className="w-10 h-10 rounded-full bg-zinc-800 flex items-center justify-center hover:bg-amber-500 hover:text-black transition-all">
+                 <Instagram className="w-4 h-4" />
+               </a>
+            </div>
+          </motion.div>
+
+        </div>
+
+        <footer className="mt-4 py-4 text-center text-zinc-800 text-[10px] font-black uppercase tracking-[0.4em]">
+          Barbearia Prime • Premium Masculino
+        </footer>
+      </div>
+    </div>
+  );
+}
